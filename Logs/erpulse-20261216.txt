@@ -1,0 +1,1144 @@
+2026-12-16 00:56:28.669 +03:00 [INF] Executed DbCommand (35ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 00:56:28.746 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 00:56:28.884 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 00:56:29.230 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 00:56:29.233 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 00:56:29.302 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 00:56:29.303 +03:00 [INF] Hosting environment: Development
+2026-12-16 00:56:29.304 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 00:56:31.037 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 00:56:31.416 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi\wwwroot\index.html'
+2026-12-16 00:56:31.419 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 00:56:31.419 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 00:56:31.436 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 200 null text/html 402.5845ms
+2026-12-16 00:56:31.491 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 73.1668ms
+2026-12-16 00:56:31.540 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 122.2636ms
+2026-12-16 00:56:34.021 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 46
+2026-12-16 00:56:34.186 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 00:56:34.247 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 00:56:34.693 +03:00 [INF] Executed DbCommand (32ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 00:56:34.983 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`4[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-16 00:56:34.997 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 738.8441ms
+2026-12-16 00:56:35.002 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.009 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/efforts - null null
+2026-12-16 00:56:35.009 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 00:56:35.013 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 200 null application/json; charset=utf-8 991.8611ms
+2026-12-16 00:56:35.107 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.107 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.119 +03:00 [INF] Route matched with {action = "GetEfforts", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEfforts() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 00:56:35.120 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 00:56:35.195 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 00:56:35.203 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType28`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 00:56:35.241 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [d].[Date], [d].[ProjectTaskId], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+ORDER BY [d].[Date] DESC
+2026-12-16 00:56:35.247 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType27`6[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 00:56:35.248 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 122.9378ms
+2026-12-16 00:56:35.253 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 00:56:35.256 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.257 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi) in 134.7432ms
+2026-12-16 00:56:35.266 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 256.5608ms
+2026-12-16 00:56:35.270 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.272 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.288 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 00:56:35.292 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/efforts - 200 null application/json; charset=utf-8 282.6429ms
+2026-12-16 00:56:35.322 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 00:56:35.330 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType28`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 00:56:35.338 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 40.3203ms
+2026-12-16 00:56:35.341 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 00:56:35.343 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 90.2969ms
+2026-12-16 01:32:13.789 +03:00 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 01:32:13.956 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 01:32:14.209 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 01:32:14.810 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 01:32:14.813 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 01:32:14.883 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 01:32:14.886 +03:00 [INF] Hosting environment: Development
+2026-12-16 01:32:14.889 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 01:32:17.777 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 01:32:17.999 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi\wwwroot\index.html'
+2026-12-16 01:32:18.005 +03:00 [WRN] Unable to configure Browser Link script injection on the response. 
+2026-12-16 01:32:18.012 +03:00 [WRN] Unable to configure browser refresh script injection on the response. Consider manually adding '<script src="/_framework/aspnetcore-browser-refresh.js"></script>' to the body of the page.
+2026-12-16 01:32:18.017 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 200 null text/html 253.5511ms
+2026-12-16 01:32:21.500 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 01:32:21.682 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 01:32:21.684 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi\wwwroot\index.html'
+2026-12-16 01:32:21.697 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 200 null text/html 197.8691ms
+2026-12-16 01:32:21.706 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 23.7511ms
+2026-12-16 01:32:21.713 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 01:32:21.781 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 67.6406ms
+2026-12-16 01:32:23.915 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 46
+2026-12-16 01:32:24.057 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 01:32:24.103 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 01:32:24.797 +03:00 [INF] Executed DbCommand (70ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 01:32:25.187 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`4[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-16 01:32:25.219 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 1100.7412ms
+2026-12-16 01:32:25.228 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.246 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 01:32:25.246 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/efforts - null null
+2026-12-16 01:32:25.250 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - null 0
+2026-12-16 01:32:25.251 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 200 null application/json; charset=utf-8 1336.3619ms
+2026-12-16 01:32:25.285 +03:00 [INF] Executing endpoint '/hubs/notifications/negotiate'
+2026-12-16 01:32:25.340 +03:00 [INF] Executed endpoint '/hubs/notifications/negotiate'
+2026-12-16 01:32:25.349 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - 200 316 application/json 98.9299ms
+2026-12-16 01:32:25.361 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7017/hubs/notifications?id=Ak_hE248vIzq7_YUkAjOIw - null null
+2026-12-16 01:32:25.369 +03:00 [INF] Executing endpoint '/hubs/notifications'
+2026-12-16 01:32:25.453 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.453 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.470 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 01:32:25.471 +03:00 [INF] Route matched with {action = "GetEfforts", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEfforts() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 01:32:25.599 +03:00 [INF] Executed DbCommand (20ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 01:32:25.617 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType29`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 01:32:25.633 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [d].[Date], [d].[ProjectTaskId], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+ORDER BY [d].[Date] DESC
+2026-12-16 01:32:25.641 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 165.9603ms
+2026-12-16 01:32:25.642 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType28`6[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 01:32:25.644 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 01:32:25.645 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.651 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi) in 172.2098ms
+2026-12-16 01:32:25.659 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 414.1851ms
+2026-12-16 01:32:25.662 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.663 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.673 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 01:32:25.676 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/efforts - 200 null application/json; charset=utf-8 430.1075ms
+2026-12-16 01:32:25.695 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 01:32:25.699 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType29`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 01:32:25.702 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 23.427ms
+2026-12-16 01:32:25.707 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 01:32:25.710 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 65.2645ms
+2026-12-16 14:32:51.987 +03:00 [INF] Executed DbCommand (46ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 14:32:52.082 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 14:32:52.286 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 14:32:52.709 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 14:32:52.711 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 14:32:52.776 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 14:32:52.780 +03:00 [INF] Hosting environment: Development
+2026-12-16 14:32:52.783 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 14:32:56.658 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:03.787 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 14:33:03.833 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 76.2475ms
+2026-12-16 14:33:03.871 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/favicon.ico - null null
+2026-12-16 14:33:04.058 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/favicon.ico - 404 0 null 187.2491ms
+2026-12-16 14:33:04.070 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:7017/favicon.ico, Response status code: 404
+2026-12-16 14:33:05.775 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:06.325 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 14:33:06.792 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 14:33:06.792 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 14:33:06.809 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi\wwwroot\index.html'
+2026-12-16 14:33:06.817 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 25.7487ms
+2026-12-16 14:33:06.839 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 200 null text/html 514.3694ms
+2026-12-16 14:33:06.950 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 158.949ms
+2026-12-16 14:33:14.889 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:15.442 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 46
+2026-12-16 14:33:15.452 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:33:15.499 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 14:33:16.114 +03:00 [INF] Executed DbCommand (68ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 14:33:16.457 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`4[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-16 14:33:16.475 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 964.8153ms
+2026-12-16 14:33:16.479 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.492 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 14:33:16.492 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/efforts - null null
+2026-12-16 14:33:16.494 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - null 0
+2026-12-16 14:33:16.497 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 200 null application/json; charset=utf-8 1054.6846ms
+2026-12-16 14:33:16.506 +03:00 [INF] Executing endpoint '/hubs/notifications/negotiate'
+2026-12-16 14:33:16.524 +03:00 [INF] Executed endpoint '/hubs/notifications/negotiate'
+2026-12-16 14:33:16.526 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - 200 316 application/json 31.6545ms
+2026-12-16 14:33:16.535 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7017/hubs/notifications?id=HCHmOfffNuMtvxrG-V393w - null null
+2026-12-16 14:33:16.539 +03:00 [INF] Executing endpoint '/hubs/notifications'
+2026-12-16 14:33:16.623 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.623 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.639 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 14:33:16.639 +03:00 [INF] Route matched with {action = "GetEfforts", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEfforts() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 14:33:16.766 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [d].[Date], [d].[ProjectTaskId], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+ORDER BY [d].[Date] DESC
+2026-12-16 14:33:16.775 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType28`6[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 14:33:16.801 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi) in 156.427ms
+2026-12-16 14:33:16.808 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.813 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/efforts - 200 null application/json; charset=utf-8 320.7683ms
+2026-12-16 14:33:16.824 +03:00 [INF] Executed DbCommand (32ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 14:33:16.833 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType29`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 14:33:16.845 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 202.5116ms
+2026-12-16 14:33:16.847 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 14:33:16.849 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.856 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 364.525ms
+2026-12-16 14:33:16.859 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.864 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 14:33:16.900 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 14:33:16.909 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType29`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 14:33:16.913 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 43.8904ms
+2026-12-16 14:33:16.920 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 14:33:16.924 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 76.9215ms
+2026-12-16 14:33:23.984 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:26.788 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/ai/ask - application/json 65
+2026-12-16 14:33:26.793 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi)'
+2026-12-16 14:33:26.807 +03:00 [INF] Route matched with {action = "Ask", controller = "Ai"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Ask(ERPulseAI.WebApi.DTOs.AiAskRequest) on controller ERPulseAI.WebApi.Controllers.AiController (ERPulseAI.WebApi).
+2026-12-16 14:33:26.838 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 14:33:26.844 +03:00 [INF] Executing OkObjectResult, writing value of type 'ERPulseAI.WebApi.DTOs.AiAskResponse'.
+2026-12-16 14:33:26.854 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi) in 44.2865ms
+2026-12-16 14:33:26.856 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi)'
+2026-12-16 14:33:26.858 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/ai/ask - 200 null application/json; charset=utf-8 69.6284ms
+2026-12-16 14:33:33.111 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:42.201 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:43.250 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/ai/ask - application/json 57
+2026-12-16 14:33:43.260 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi)'
+2026-12-16 14:33:43.263 +03:00 [INF] Route matched with {action = "Ask", controller = "Ai"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Ask(ERPulseAI.WebApi.DTOs.AiAskRequest) on controller ERPulseAI.WebApi.Controllers.AiController (ERPulseAI.WebApi).
+2026-12-16 14:33:43.329 +03:00 [INF] Executed DbCommand (35ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [p0].[Name] AS [Project], [p].[Title] AS [Task], [d].[Date], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+INNER JOIN [ProjectTasks] AS [p] ON [d].[ProjectTaskId] = [p].[Id]
+INNER JOIN [Projects] AS [p0] ON [p].[ProjectId] = [p0].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+2026-12-16 14:33:43.338 +03:00 [INF] Executing OkObjectResult, writing value of type 'ERPulseAI.WebApi.DTOs.AiAskResponse'.
+2026-12-16 14:33:43.343 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi) in 74.6778ms
+2026-12-16 14:33:43.346 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi)'
+2026-12-16 14:33:43.348 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/ai/ask - 200 null application/json; charset=utf-8 98.2003ms
+2026-12-16 14:33:45.984 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/ai/ask - application/json 50
+2026-12-16 14:33:45.993 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi)'
+2026-12-16 14:33:45.995 +03:00 [INF] Route matched with {action = "Ask", controller = "Ai"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Ask(ERPulseAI.WebApi.DTOs.AiAskRequest) on controller ERPulseAI.WebApi.Controllers.AiController (ERPulseAI.WebApi).
+2026-12-16 14:33:46.058 +03:00 [INF] Executed DbCommand (29ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [a].[Date], [a].[CheckInTime], [a].[CheckOutTime], [a].[NetWorkMinutes], [a].[OvertimeMinutes]
+FROM [AttendanceLogs] AS [a]
+INNER JOIN [Employees] AS [e] ON [a].[EmployeeId] = [e].[Id]
+WHERE [a].[EmployeeId] = @user_UserId
+ORDER BY [a].[Date] DESC
+2026-12-16 14:33:46.070 +03:00 [INF] Executing OkObjectResult, writing value of type 'ERPulseAI.WebApi.DTOs.AiAskResponse'.
+2026-12-16 14:33:46.094 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi) in 94.4482ms
+2026-12-16 14:33:46.097 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AiController.Ask (ERPulseAI.WebApi)'
+2026-12-16 14:33:46.099 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/ai/ask - 200 null application/json; charset=utf-8 115.3245ms
+2026-12-16 14:33:51.324 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:33:55.908 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 14:33:55.919 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 14:33:55.922 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 14:33:55.939 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 14:33:55.945 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType29`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 14:33:55.950 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 23.3308ms
+2026-12-16 14:33:55.954 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 14:33:55.958 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 49.6902ms
+2026-12-16 14:33:56.769 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/efforts - null null
+2026-12-16 14:33:56.773 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 14:33:56.774 +03:00 [INF] Route matched with {action = "GetEfforts", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEfforts() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 14:33:56.780 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [d].[Date], [d].[ProjectTaskId], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+ORDER BY [d].[Date] DESC
+2026-12-16 14:33:56.784 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType28`6[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 14:33:56.786 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi) in 10.1846ms
+2026-12-16 14:33:56.788 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 14:33:56.789 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/efforts - 200 null application/json; charset=utf-8 20.4589ms
+2026-12-16 14:33:57.905 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/employees - null null
+2026-12-16 14:33:57.912 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.EmployeesController.GetEmployees (ERPulseAI.WebApi)'
+2026-12-16 14:33:57.927 +03:00 [INF] Route matched with {action = "GetEmployees", controller = "Employees"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployees() on controller ERPulseAI.WebApi.Controllers.EmployeesController (ERPulseAI.WebApi).
+2026-12-16 14:33:57.970 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [e].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [FullName], [e].[Email], [e].[Position], [t].[Name] AS [Team], [p].[RoleCode] AS [Role], [p].[DataScope]
+FROM [Employees] AS [e]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+WHERE [e].[Id] = @user_UserId
+2026-12-16 14:33:57.980 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType2`7[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 14:33:57.991 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.EmployeesController.GetEmployees (ERPulseAI.WebApi) in 60.7229ms
+2026-12-16 14:33:57.995 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.EmployeesController.GetEmployees (ERPulseAI.WebApi)'
+2026-12-16 14:33:57.997 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/employees - 200 null application/json; charset=utf-8 92.418ms
+2026-12-16 14:33:58.626 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/audit-logs - null null
+2026-12-16 14:33:58.635 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetAuditLogs (ERPulseAI.WebApi)'
+2026-12-16 14:33:58.660 +03:00 [INF] Route matched with {action = "GetAuditLogs", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAuditLogs() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 14:33:58.726 +03:00 [ERR] Failed executing DbCommand (17ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(@p) [a].[Id], [a].[UserFullName], [a].[Action], [a].[EntityName], [a].[Details], [a].[Timestamp]
+FROM [AuditLogs] AS [a]
+ORDER BY [a].[Timestamp] DESC
+2026-12-16 14:33:58.809 +03:00 [ERR] An exception occurred while iterating over the results of a query for context type 'ERPulseAI.WebApi.Data.AppDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'AuditLogs'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:870951fb-a6ce-44a7-aee4-799e9690eb48
+Hata Numarası: 208,Durum: 1,Sınıf:16
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'AuditLogs'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:870951fb-a6ce-44a7-aee4-799e9690eb48
+Hata Numarası: 208,Durum: 1,Sınıf:16
+2026-12-16 14:45:51.133 +03:00 [INF] Executed DbCommand (88ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 14:45:51.340 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 14:45:51.645 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 14:45:52.153 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 14:45:52.155 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 14:45:52.245 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 14:45:52.247 +03:00 [INF] Hosting environment: Development
+2026-12-16 14:45:52.248 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 14:45:55.927 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:05.051 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:05.951 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 14:46:06.236 +03:00 [INF] The file /index.html was not modified
+2026-12-16 14:46:06.253 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 304 null text/html 324.2729ms
+2026-12-16 14:46:06.276 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 14:46:06.276 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 14:46:06.339 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 62.6359ms
+2026-12-16 14:46:06.385 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 109.8192ms
+2026-12-16 14:46:14.168 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:23.249 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:32.338 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:41.455 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:50.590 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:46:59.677 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:47:08.749 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:47:17.816 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:47:26.905 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:47:36.035 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:47:45.156 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:47:54.272 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:03.366 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:12.527 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:21.625 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:30.725 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:39.831 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:48.942 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:48:58.047 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:52:41.682 +03:00 [INF] Executed DbCommand (38ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 14:52:41.772 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 14:52:41.955 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 14:52:42.208 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 14:52:42.209 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 14:52:42.259 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 14:52:42.262 +03:00 [INF] Hosting environment: Development
+2026-12-16 14:52:42.263 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 14:52:46.153 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:52:53.989 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 14:52:54.449 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi\wwwroot\index.html'
+2026-12-16 14:52:54.449 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 14:52:54.449 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 14:52:54.459 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 200 null text/html 500.0181ms
+2026-12-16 14:52:54.476 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 26.7469ms
+2026-12-16 14:52:54.541 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 91.8128ms
+2026-12-16 14:52:55.245 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:04.365 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:13.455 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:22.563 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:31.711 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:40.830 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:49.948 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:53:59.070 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:08.204 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:17.327 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:26.432 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:35.531 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:44.621 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:53.720 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:54:59.566 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 47
+2026-12-16 14:54:59.703 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:54:59.773 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 14:55:00.443 +03:00 [INF] Executed DbCommand (30ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 14:55:00.466 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'System.String'.
+2026-12-16 14:55:00.477 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 692.8404ms
+2026-12-16 14:55:00.481 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:55:00.494 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 401 null text/plain; charset=utf-8 927.994ms
+2026-12-16 14:55:02.790 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:55:05.302 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 14:55:05.320 +03:00 [INF] The file /index.html was not modified
+2026-12-16 14:55:05.323 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 304 null text/html 20.9266ms
+2026-12-16 14:55:05.339 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 14:55:05.340 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 14:55:05.351 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 11.4241ms
+2026-12-16 14:55:05.395 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 55.2121ms
+2026-12-16 14:55:08.122 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 47
+2026-12-16 14:55:08.129 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:55:08.131 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 14:55:08.185 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 14:55:08.194 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'System.String'.
+2026-12-16 14:55:08.198 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 64.0428ms
+2026-12-16 14:55:08.202 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:55:08.204 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 401 null text/plain; charset=utf-8 82.5579ms
+2026-12-16 14:55:11.896 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:55:20.991 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:55:28.790 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 45
+2026-12-16 14:55:28.799 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:55:28.800 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 14:55:28.808 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 14:55:28.811 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'System.String'.
+2026-12-16 14:55:28.816 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 13.4819ms
+2026-12-16 14:55:28.818 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 14:55:28.820 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 401 null text/plain; charset=utf-8 29.3246ms
+2026-12-16 14:55:30.075 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:55:39.168 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:55:48.327 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:55:57.414 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:56:06.500 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:56:15.585 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:56:24.667 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:56:33.727 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:56:42.815 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:56:51.925 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:01.024 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:10.123 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:19.208 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:28.299 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:37.373 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:46.476 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:57:55.580 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:04.728 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:13.811 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:22.951 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:32.031 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:41.190 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:50.312 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:58:59.475 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:59:08.588 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:59:17.708 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:59:26.786 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:59:35.892 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:59:44.986 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 14:59:54.080 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:03.186 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:12.297 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:21.430 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:30.578 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:39.694 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:48.815 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:00:57.909 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:01:07.012 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:01:16.099 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:01:25.189 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:01:34.251 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:01:43.349 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:01:52.419 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:01.544 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:10.651 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:19.778 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:28.862 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:37.963 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:47.059 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:02:56.154 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:05.248 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:14.353 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:23.449 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:32.536 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:41.637 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:50.734 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:03:59.844 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:04:08.934 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:04:18.032 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:04:27.119 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:04:36.232 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:04:45.315 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:04:54.410 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:03.471 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:12.553 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:21.603 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:30.677 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:39.763 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:48.862 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:05:57.976 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:06:07.063 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:06:16.130 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:06:25.201 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:06:34.315 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:06:43.422 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:06:52.520 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:01.602 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:10.699 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:19.796 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:28.862 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:37.970 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:47.061 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:07:56.147 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:05.250 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:14.343 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:23.453 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:32.546 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:41.631 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:50.715 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:08:59.818 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:09:08.898 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:09:17.992 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:09:27.051 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:09:36.161 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:09:45.248 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:09:54.339 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:03.438 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:12.532 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:21.642 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:30.734 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:39.837 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:48.936 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:10:58.042 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:11:07.124 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:11:16.236 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:11:25.331 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:11:34.427 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:11:43.526 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:11:52.578 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:01.638 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:10.724 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:19.823 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:28.917 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:38.003 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:47.103 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:12:56.193 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:05.250 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:14.337 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:23.462 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:32.531 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:41.613 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:50.724 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:13:59.832 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:14:08.924 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:14:18.027 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:14:27.121 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:14:36.224 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:14:45.353 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:14:54.485 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:03.579 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:12.656 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:21.754 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:30.837 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:39.940 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:49.024 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:15:58.136 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:16:07.252 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:16:16.365 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:16:25.493 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:16:34.565 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:16:43.632 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:16:52.731 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:01.820 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:10.929 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:20.026 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:29.120 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:38.220 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:47.280 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:17:56.372 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:18:05.470 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:18:14.574 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:18:23.664 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:18:32.767 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:18:41.842 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:18:50.940 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:00.050 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:09.139 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:18.271 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:27.371 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:36.478 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:45.579 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:19:54.682 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:03.777 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:12.858 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:21.961 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:31.062 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:40.142 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:49.240 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:20:58.331 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:21:07.447 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:21:16.547 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:21:25.669 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:21:34.761 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:21:43.904 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:21:52.986 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:02.090 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:11.215 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:20.305 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:29.409 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:38.567 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:47.653 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:22:56.776 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:23:05.853 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:23:14.957 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:23:24.041 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:23:33.141 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:23:42.254 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:23:51.348 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:00.459 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:09.538 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:18.640 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:27.731 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:36.872 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:45.983 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:24:55.065 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:04.151 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:13.263 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:22.346 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:31.443 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:40.559 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:49.669 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:25:58.786 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:26:07.904 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:26:17.035 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:26:26.160 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:26:35.255 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:26:44.379 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:26:53.502 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:02.623 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:11.752 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:20.874 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:30.004 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:39.120 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:48.248 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:27:57.358 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:28:06.497 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:28:15.624 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:28:24.747 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:28:33.856 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:28:42.963 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:28:52.071 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:01.167 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:10.281 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:19.398 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:28.501 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:37.606 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:46.708 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:29:55.817 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:04.945 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:14.065 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:23.187 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:32.287 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:41.416 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:50.553 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:30:59.656 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:31:08.793 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:31:17.915 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:31:27.035 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:31:36.167 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:31:45.272 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:31:54.379 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:03.503 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:12.617 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:21.735 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:30.845 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:39.967 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:49.100 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:32:58.230 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:33:07.354 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:33:16.474 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:33:25.611 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:33:34.728 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:33:43.866 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:33:52.988 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:02.120 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:11.241 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:20.357 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:29.461 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:38.591 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:47.718 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:34:56.848 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:35:05.957 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:35:15.075 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:35:24.196 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:35:33.322 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:35:42.444 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:35:51.560 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:00.668 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:09.795 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:18.910 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:28.038 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:37.161 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:46.302 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:36:55.411 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:04.544 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:13.664 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:22.784 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:31.925 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:41.040 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:50.158 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:37:59.270 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:38:08.378 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:38:17.497 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:38:26.619 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:38:35.729 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:38:44.845 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:38:53.978 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:03.102 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:12.240 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:21.382 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:30.505 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:39.615 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:48.740 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:39:57.859 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:40:07.001 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:40:16.127 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:40:25.261 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:40:34.394 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:40:43.512 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:40:52.623 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:01.743 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:10.855 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:19.981 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:29.113 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:38.219 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:47.331 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:41:56.464 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:42:05.574 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:42:14.696 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:42:23.822 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:42:32.941 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:42:42.057 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:42:51.162 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:43:00.289 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:43:09.409 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:43:18.538 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:43:27.638 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:43:36.719 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:43:56.879 +03:00 [INF] Executed DbCommand (42ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 15:43:56.941 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 15:43:57.039 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 15:43:57.265 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 15:43:57.267 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 15:43:57.297 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 15:43:57.300 +03:00 [INF] Hosting environment: Development
+2026-12-16 15:43:57.301 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 15:43:57.916 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 15:43:58.075 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi\wwwroot\index.html'
+2026-12-16 15:43:58.080 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 200 null text/html 172.5675ms
+2026-12-16 15:43:58.086 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 15:43:58.089 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 15:43:58.094 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 8.7838ms
+2026-12-16 15:43:58.123 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 34.2219ms
+2026-12-16 15:44:01.207 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:44:10.314 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:44:19.423 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:44:28.540 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:44:37.641 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:44:46.770 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:44:46.911 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 48
+2026-12-16 15:44:47.040 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:44:47.093 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 15:44:47.644 +03:00 [INF] Executed DbCommand (35ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 15:44:47.661 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'System.String'.
+2026-12-16 15:44:47.670 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 568.2271ms
+2026-12-16 15:44:47.672 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:44:47.682 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 401 null text/plain; charset=utf-8 770.6672ms
+2026-12-16 15:44:54.581 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 15:44:54.613 +03:00 [INF] The file /index.html was not modified
+2026-12-16 15:44:54.622 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 304 null text/html 40.7215ms
+2026-12-16 15:44:54.650 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 15:44:54.651 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 15:44:54.677 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 26.465ms
+2026-12-16 15:44:54.711 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 60.3931ms
+2026-12-16 15:44:55.868 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:04.951 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:14.020 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:16.382 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 47
+2026-12-16 15:45:16.394 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:45:16.399 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 15:45:16.458 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 15:45:16.464 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type 'System.String'.
+2026-12-16 15:45:16.468 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 64.3058ms
+2026-12-16 15:45:16.470 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:45:16.472 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 401 null text/plain; charset=utf-8 89.9833ms
+2026-12-16 15:45:23.120 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:32.256 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:41.372 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:50.487 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:45:59.577 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:46:08.663 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:46:17.770 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:46:26.923 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:46:36.012 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:47:43.218 +03:00 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 15:47:43.375 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 15:47:43.709 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 15:47:44.185 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 15:47:44.186 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 15:47:44.330 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 15:47:44.335 +03:00 [INF] Hosting environment: Development
+2026-12-16 15:47:44.340 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 15:47:45.047 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/ - null null
+2026-12-16 15:47:45.265 +03:00 [INF] The file /index.html was not modified
+2026-12-16 15:47:45.277 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/index.html - 304 null text/html 250.8988ms
+2026-12-16 15:47:45.301 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_vs/browserLink - null null
+2026-12-16 15:47:45.301 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-16 15:47:45.360 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_framework/aspnetcore-browser-refresh.js - 200 14937 application/javascript; charset=utf-8 59.217ms
+2026-12-16 15:47:45.395 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/_vs/browserLink - 200 null text/javascript; charset=UTF-8 94.2252ms
+2026-12-16 15:47:48.021 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:47:57.173 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:48:03.852 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 47
+2026-12-16 15:48:03.987 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:48:04.039 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 15:48:04.596 +03:00 [INF] Executed DbCommand (31ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 15:48:04.631 +03:00 [INF] Executing UnauthorizedObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-16 15:48:04.644 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 596.387ms
+2026-12-16 15:48:04.647 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:48:04.659 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 401 null application/json; charset=utf-8 806.7946ms
+2026-12-16 15:48:06.293 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:48:15.403 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:48:24.511 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:48:33.592 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:48:42.720 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:48:51.834 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:49:00.923 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:55:49.762 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Companies] AS [c]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 15:55:49.827 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Projects] AS [p]) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-16 15:55:49.922 +03:00 [INF] User profile is available. Using 'C:\Users\Monster\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-16 15:55:50.116 +03:00 [INF] Now listening on: https://localhost:7017
+2026-12-16 15:55:50.118 +03:00 [INF] Now listening on: http://localhost:5154
+2026-12-16 15:55:50.162 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-16 15:55:50.164 +03:00 [INF] Hosting environment: Development
+2026-12-16 15:55:50.165 +03:00 [INF] Content root path: C:\Users\Monster\source\repos\ERPulseAI.WebApi\ERPulseAI.WebApi
+2026-12-16 15:55:54.082 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:03.039 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 46
+2026-12-16 15:56:03.163 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:56:03.193 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:03.220 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 15:56:03.729 +03:00 [INF] Executed DbCommand (29ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 15:56:04.098 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`4[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-16 15:56:04.119 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 888.1833ms
+2026-12-16 15:56:04.124 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.140 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/efforts - null null
+2026-12-16 15:56:04.140 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 15:56:04.140 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - null 0
+2026-12-16 15:56:04.141 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 200 null application/json; charset=utf-8 1125.7655ms
+2026-12-16 15:56:04.242 +03:00 [INF] Executing endpoint '/hubs/notifications/negotiate'
+2026-12-16 15:56:04.269 +03:00 [INF] Executed endpoint '/hubs/notifications/negotiate'
+2026-12-16 15:56:04.273 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - 200 316 application/json 133.3603ms
+2026-12-16 15:56:04.280 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7017/hubs/notifications?id=hftWqFRmCr7FVkAEXjXZqg - null null
+2026-12-16 15:56:04.286 +03:00 [INF] Executing endpoint '/hubs/notifications'
+2026-12-16 15:56:04.340 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.340 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.352 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.352 +03:00 [INF] Route matched with {action = "GetEfforts", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEfforts() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.446 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [d].[Date], [d].[ProjectTaskId], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+ORDER BY [d].[Date] DESC
+2026-12-16 15:56:04.451 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType33`6[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 15:56:04.455 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/api/auth/login - application/json 46
+2026-12-16 15:56:04.462 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.464 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(ERPulseAI.WebApi.DTOs.LoginRequest) on controller ERPulseAI.WebApi.Controllers.AuthController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.467 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi) in 109.3729ms
+2026-12-16 15:56:04.471 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.473 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 15:56:04.474 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/efforts - 200 null application/json; charset=utf-8 334.4762ms
+2026-12-16 15:56:04.480 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType34`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 15:56:04.481 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@request_Email='?' (Size = 150)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [e].[Id], [e].[Email], [e].[FirstName], [e].[LastName], [e].[PasswordHash], [e].[PermissionProfileId], [e].[Position], [e].[TeamId], [p].[Id], [p].[CanApprove], [p].[CanDelete], [p].[CanRead], [p].[CanWrite], [p].[DataScope], [p].[Level], [p].[ProfileCode], [p].[ProjectScope], [p].[RoleCode], [t].[Id], [t].[Code], [t].[Name], [t].[UnitId], [u].[Id], [u].[Code], [u].[DepartmentId], [u].[Name], [d].[Id], [d].[Code], [d].[GeneralDirectorateId], [d].[Name], [g].[Id], [g].[Code], [g].[CompanyId], [g].[Name]
+FROM [Employees] AS [e]
+INNER JOIN [PermissionProfiles] AS [p] ON [e].[PermissionProfileId] = [p].[Id]
+INNER JOIN [Teams] AS [t] ON [e].[TeamId] = [t].[Id]
+INNER JOIN [Units] AS [u] ON [t].[UnitId] = [u].[Id]
+INNER JOIN [Departments] AS [d] ON [u].[DepartmentId] = [d].[Id]
+INNER JOIN [GeneralDirectorates] AS [g] ON [d].[GeneralDirectorateId] = [g].[Id]
+WHERE [e].[Email] = @request_Email
+2026-12-16 15:56:04.486 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`4[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-16 15:56:04.488 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 132.6572ms
+2026-12-16 15:56:04.489 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi) in 22.2606ms
+2026-12-16 15:56:04.490 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 15:56:04.491 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.492 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.AuthController.Login (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.496 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 356.5967ms
+2026-12-16 15:56:04.498 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/api/auth/login - 200 null application/json; charset=utf-8 43.0617ms
+2026-12-16 15:56:04.498 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.500 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - null 0
+2026-12-16 15:56:04.500 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/efforts - null null
+2026-12-16 15:56:04.508 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.512 +03:00 [INF] Executing endpoint '/hubs/notifications/negotiate'
+2026-12-16 15:56:04.516 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.520 +03:00 [INF] Executed endpoint '/hubs/notifications/negotiate'
+2026-12-16 15:56:04.522 +03:00 [INF] Route matched with {action = "GetEfforts", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEfforts() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.523 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7017/hubs/notifications/negotiate?negotiateVersion=1 - 200 316 application/json 23.2894ms
+2026-12-16 15:56:04.525 +03:00 [INF] Request starting HTTP/2 CONNECT https://localhost:7017/hubs/notifications?id=UIscKoAPvpa_DVjyEYO2VA - null null
+2026-12-16 15:56:04.528 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 15:56:04.531 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [d].[Date], [d].[ProjectTaskId], [d].[HoursSpent], [d].[Note]
+FROM [DailyTaskEfforts] AS [d]
+INNER JOIN [Employees] AS [e] ON [d].[EmployeeId] = [e].[Id]
+WHERE [d].[EmployeeId] = @user_UserId
+ORDER BY [d].[Date] DESC
+2026-12-16 15:56:04.535 +03:00 [INF] Executing endpoint '/hubs/notifications'
+2026-12-16 15:56:04.540 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType34`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 15:56:04.541 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType33`6[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 15:56:04.545 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 27.3221ms
+2026-12-16 15:56:04.546 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 15:56:04.547 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi) in 20.7804ms
+2026-12-16 15:56:04.549 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.553 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.554 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetEfforts (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.556 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 65.9627ms
+2026-12-16 15:56:04.557 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.559 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/efforts - 200 null application/json; charset=utf-8 58.9198ms
+2026-12-16 15:56:04.571 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 15:56:04.575 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType34`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 15:56:04.577 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 11.5626ms
+2026-12-16 15:56:04.578 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7017/api/operations/violations - null null
+2026-12-16 15:56:04.579 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.583 +03:00 [INF] Executing endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.584 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 38.265ms
+2026-12-16 15:56:04.586 +03:00 [INF] Route matched with {action = "GetViolations", controller = "Operations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetViolations() on controller ERPulseAI.WebApi.Controllers.OperationsController (ERPulseAI.WebApi).
+2026-12-16 15:56:04.607 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@user_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [e].[FirstName] + N' ' + [e].[LastName] AS [Employee], [r].[Date], [r].[ViolationType], [r].[Description]
+FROM [RuleViolations] AS [r]
+INNER JOIN [Employees] AS [e] ON [r].[EmployeeId] = [e].[Id]
+WHERE [r].[EmployeeId] = @user_UserId
+ORDER BY [r].[Date] DESC
+2026-12-16 15:56:04.611 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[<>f__AnonymousType34`5[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], ERPulseAI.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-16 15:56:04.613 +03:00 [INF] Executed action ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi) in 13.3393ms
+2026-12-16 15:56:04.615 +03:00 [INF] Executed endpoint 'ERPulseAI.WebApi.Controllers.OperationsController.GetViolations (ERPulseAI.WebApi)'
+2026-12-16 15:56:04.616 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7017/api/operations/violations - 200 null application/json; charset=utf-8 38.3599ms
+2026-12-16 15:56:12.316 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:21.398 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:30.465 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:39.578 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:48.661 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable
+2026-12-16 15:56:57.747 +03:00 [WRN] RabbitMQ dinleyici yeniden bağlanmayı bekliyor (5 sn): None of the specified endpoints were reachable

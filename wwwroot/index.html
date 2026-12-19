@@ -1,0 +1,1342 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERPulse AI — Kurumsal Mesai, Efor & Karar Destek Paneli</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <style>
+        :root {
+            --bg: #f2f7f4;
+            --card: #ffffff;
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #f0fdfa;
+            --emerald: #15803d;
+            --emerald-hover: #166534;
+            --amber: #b45309;
+            --danger: #b91c1c;
+            --text: #132a23;
+            --muted: #526d64;
+            --border: #d5e5de;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+            color: #ffffff;
+            padding: 18px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 16px rgba(6, 78, 59, 0.16);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 19px;
+                font-weight: 600;
+                letter-spacing: 0.4px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                header h1::before {
+                    content: "";
+                    display: inline-block;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background: #34d399;
+                    box-shadow: 0 0 8px #34d399;
+                }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 28px auto;
+            padding: 0 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 14px rgba(19, 42, 35, 0.05);
+        }
+
+            .card h2 {
+                margin-top: 0;
+                margin-bottom: 14px;
+                font-size: 16px;
+                font-weight: 700;
+                color: #064e3b;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 10px;
+                letter-spacing: 0.2px;
+            }
+
+        .schedule-banner {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            color: #065f46;
+            line-height: 1.55;
+        }
+
+            .schedule-banner strong {
+                color: #064e3b;
+            }
+
+        .timer-card {
+            background: #f0fdfa;
+            border: 1px solid #5eead4;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .timer-card.paused {
+                background: #fffbeb;
+                border-color: #fcd34d;
+            }
+
+            .timer-card.overtime {
+                background: #fef2f2;
+                border-color: #f87171;
+            }
+
+        .timer-clock {
+            font-size: 24px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #0f766e;
+        }
+
+        .timer-card.paused .timer-clock {
+            color: #b45309;
+        }
+
+        .timer-card.overtime .timer-clock {
+            color: #b91c1c;
+        }
+
+        .ai-alert-box {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 4px solid #d97706;
+            color: #78350f;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+            .ai-alert-box.critical {
+                background: #fef2f2;
+                border-color: #fca5a5;
+                border-left-color: #dc2626;
+                color: #7f1d1d;
+            }
+
+        label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 5px;
+            margin-top: 12px;
+        }
+
+        .login-form {
+            max-width: 440px;
+        }
+
+            .login-form label:first-child {
+                margin-top: 0;
+            }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text);
+            background: #fbfdfc;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+            input:focus, select:focus, textarea:focus {
+                border-color: var(--primary);
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+            }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 14px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #ffffff;
+            background: var(--primary);
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 4px rgba(15, 118, 110, 0.15);
+        }
+
+            button:hover {
+                background: var(--primary-dark);
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px rgba(15, 118, 110, 0.22);
+            }
+
+            button.success {
+                background: var(--emerald);
+            }
+
+                button.success:hover {
+                    background: var(--emerald-hover);
+                }
+
+            button.warning {
+                background: var(--amber);
+            }
+
+                button.warning:hover {
+                    background: #92400e;
+                }
+
+            button.danger {
+                background: var(--danger);
+            }
+
+                button.danger:hover {
+                    background: #991b1b;
+                }
+
+            button.secondary {
+                background: #ecfdf5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+                box-shadow: none;
+            }
+
+                button.secondary:hover {
+                    background: #d1fae5;
+                    color: #064e3b;
+                }
+
+        .info-panel {
+            margin-top: 12px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            background: #f6faf8;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            color: #132a23;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+            .info-panel.error {
+                background: #fef2f2;
+                border-color: #fecaca;
+                border-left-color: var(--danger);
+                color: #7f1d1d;
+            }
+
+            .info-panel .title {
+                font-weight: 700;
+                color: #064e3b;
+                margin-bottom: 4px;
+                display: block;
+            }
+
+            .info-panel.error .title {
+                color: #991b1b;
+            }
+
+        .info-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+            .info-details span strong {
+                color: var(--text);
+            }
+
+        .chart-wrap {
+            position: relative;
+            height: 240px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #eef6f2;
+            color: #064e3b;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 11.5px;
+            letter-spacing: 0.4px;
+        }
+
+        tr:hover td {
+            background: #f7fbf9;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* SAĞ ALT KÖŞE YÜZEN AI CHATBOT İKONU VE PENCERESİ */
+        .chat-fab {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+            color: #ffffff;
+            border: 2px solid #a7f3d0;
+            box-shadow: 0 8px 24px rgba(6, 78, 59, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            padding: 0;
+        }
+
+            .chat-fab:hover {
+                transform: scale(1.07);
+            }
+
+            .chat-fab svg {
+                width: 28px;
+                height: 28px;
+                fill: currentColor;
+            }
+
+        .chat-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 26px;
+            width: 420px;
+            max-width: calc(100vw - 36px);
+            height: 540px;
+            max-height: calc(100vh - 130px);
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(6, 78, 59, 0.24);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+            color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-title {
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .chat-header-sub {
+            font-size: 11.5px;
+            color: #a7f3d0;
+            margin-top: 2px;
+        }
+
+        .chat-close {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            padding: 0;
+            font-size: 18px;
+            box-shadow: none;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            background: #f6faf8;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg-bubble {
+            max-width: 88%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .msg-ai {
+            align-self: flex-start;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+            color: var(--text);
+        }
+
+            .msg-ai.alert {
+                background: #fef2f2;
+                border-color: #fca5a5;
+                border-left: 3px solid #dc2626;
+                color: #7f1d1d;
+            }
+
+        .msg-tool-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+
+        .msg-user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .msg-mini-table {
+            margin-top: 8px;
+            overflow-x: auto;
+            font-size: 11.5px;
+        }
+
+            .msg-mini-table table {
+                margin-top: 4px;
+                font-size: 11.5px;
+            }
+
+            .msg-mini-table th, .msg-mini-table td {
+                padding: 6px 8px;
+            }
+
+        .chat-quick-chips {
+            padding: 8px 12px;
+            background: #eef6f2;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .chat-chip {
+            background: #ffffff;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 11.5px;
+            white-space: nowrap;
+            box-shadow: none;
+        }
+
+        .chat-input-area {
+            padding: 10px 12px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+        }
+
+            .chat-input-area input {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .chat-input-area button {
+                padding: 0 16px;
+                white-space: nowrap;
+            }
+
+        /* SAĞ ÜST KÖŞE CANLI SIGNALR TOAST BİLDİRİMİ */
+        .live-toast {
+            position: fixed;
+            top: 82px;
+            right: 26px;
+            width: 360px;
+            max-width: calc(100vw - 40px);
+            background: #064e3b;
+            color: #ffffff;
+            border-left: 5px solid #34d399;
+            border-radius: 10px;
+            padding: 14px 16px;
+            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.35);
+            z-index: 2000;
+            font-size: 13px;
+            line-height: 1.5;
+            animation: slideIn 0.25s ease;
+        }
+
+            .live-toast.danger {
+                background: #7f1d1d;
+                border-left-color: #f87171;
+            }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ERPulse AI — Kurumsal Operasyon &amp; Karar Destek Sistemi</h1>
+        <div id="userBadge" class="badge">Oturum Açılmadı</div>
+    </header>
+
+    <div class="container">
+        <!-- OTURUM AÇMA KARTI (giriş yapılınca gizlenir) -->
+        <div id="loginCard" class="card" style="margin-bottom: 22px;">
+            <h2>1. Kurumsal Oturum Açma</h2>
+            <div class="login-form">
+                <label for="emailInput">E-posta Adresi</label>
+                <input type="email" id="emailInput" placeholder="ornek@abc.com" autocomplete="off" />
+
+                <label for="passwordInput">Şifre</label>
+                <input type="password" id="passwordInput" placeholder="Şifrenizi giriniz" autocomplete="new-password" onkeydown="if(event.key==='Enter') login()" />
+
+                <div class="btn-group">
+                    <button type="button" onclick="login()" style="padding: 10px 26px;">Giriş Yap</button>
+                </div>
+            </div>
+            <div id="loginStatus" class="info-panel">Sisteme erişmek için kurumsal e-posta adresiniz ve şifreniz ile oturum açınız.</div>
+        </div>
+
+        <!-- İŞLEM PANELİ -->
+        <div id="dashboardContent" class="hidden">
+
+            <!-- KULLANICI BİLGİ KARTI -->
+            <div class="card" style="margin-bottom: 22px;">
+                <h2>Kullanıcı Bilgileri</h2>
+                <div class="info-details" style="font-size: 14px; gap: 26px;">
+                    <span>Ad Soyad: <strong id="profFullName">-</strong></span>
+                    <span>E-posta: <strong id="profEmail">-</strong></span>
+                    <span>Rol: <strong id="profRole">-</strong></span>
+                    <span>Yetki Kapsamı: <strong id="profScope">-</strong></span>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="danger" onclick="logout()">Çıkış Yap</button>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- MESAİ & MOLA KONTROLÜ -->
+                <div class="card">
+                    <h2>2. Mesai &amp; Mola Yönetimi</h2>
+                    <div class="schedule-banner">
+                        <div><strong>Kurumsal Mesai Saatleri:</strong> 09:00 – 17:00 (09:15 sonrası gecikme kaydı oluşur)</div>
+                        <div><strong>Tanımlı Mola Aralıkları:</strong> 10:30–10:45 (Sabah) | 12:30–13:15 (Öğle) | 15:30–15:45 (İkindi)</div>
+                        <div><strong>Aktif Mola Limitiniz:</strong> <span id="allowedBreakLabel">15 dakika</span></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="success" onclick="handleAttendance('/api/attendance/check-in')">İşe Giriş (09:00)</button>
+                        <button class="warning" onclick="handleAttendance('/api/attendance/break/start', { breakType: 'Standard' })">Mola Başlat</button>
+                        <button class="secondary" onclick="handleAttendance('/api/attendance/break/end')">Mola Bitir</button>
+                        <button class="danger" onclick="handleAttendance('/api/attendance/check-out')">İşe Çıkış (17:00)</button>
+                    </div>
+                    <div id="breakTimerBox" class="timer-card hidden">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px; color: #064e3b;" id="timerStatusText">Mola Kronometresi Çalışıyor</div>
+                            <div style="font-size: 12px; color: #526d64;" id="timerSubText">Tanımlı mola süreniz içinde kalınız.</div>
+                        </div>
+                        <div class="timer-clock" id="breakClock">00:00</div>
+                    </div>
+                    <div id="aiBreakAlertBox" class="ai-alert-box hidden"></div>
+                    <div id="attendanceOut" class="info-panel">İşlem yapmak için yukarıdaki butonlardan birini seçiniz.</div>
+                </div>
+
+                <!-- OTOMATİK SÜRE TAKİPLİ PROJE EFOR KARTI -->
+                <div class="card">
+                    <h2>3. Otomatik Görev Efor Takibi (09:00 – 17:00)</h2>
+                    <div class="schedule-banner">
+                        <div><strong>Otomatik Süre Ölçümü:</strong> Manuel saat girişi kapalıdır. Sistem, seçtiğiniz görevde geçen mesai süresini (molalar hariç) otomatik tutar.</div>
+                        <div><strong>Görev Geçişi:</strong> Başka bir göreve geçtiğinizde önceki görevin süresi otomatik kaydedilir.</div>
+                    </div>
+                    <label>Aktif Proje Görevi</label>
+                    <select id="taskIdInput" onchange="onTaskSelectionChanged()">
+                        <option value="1">Görev #1 — Gereksinim Analizi ve Süreç Tasarımı</option>
+                        <option value="2">Görev #2 — Fatura Entegrasyonu Birim Testleri</option>
+                    </select>
+                    <div id="taskTimerBox" class="timer-card">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px; color: #064e3b;" id="taskTimerTitle">Görev Sayacı Beklemede</div>
+                            <div style="font-size: 12px; color: #526d64;" id="taskTimerSub">İşe giriş yaptığınızda veya görevi başlattığınızda otomatik sayar.</div>
+                        </div>
+                        <div class="timer-clock" id="taskClock">00:00:00</div>
+                    </div>
+                    <label>Çalışma Notu</label>
+                    <input type="text" id="noteInput" value="ERP finans modülü süreç analizi çalışması." />
+                    <div class="btn-group">
+                        <button class="success" onclick="startSelectedTask()">Göreve Başla</button>
+                        <button onclick="completeAndSaveCurrentTask()">Görevi Tamamla &amp; Kaydet</button>
+                    </div>
+                    <div id="effortOut" class="info-panel">Bir görev başlattığınızda mesai saatleri içinde sistem otomatik süre tutacaktır.</div>
+                </div>
+            </div>
+
+            <!-- CHART.JS ANALİTİK GRAFİKLER -->
+            <div class="grid">
+                <div class="card">
+                    <h2>4. Proje Görev Efor Dağılımı</h2>
+                    <div class="chart-wrap">
+                        <canvas id="effortChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>5. Kural İhlali &amp; Mola Analizi</h2>
+                    <div class="chart-wrap">
+                        <canvas id="violationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CANLI VERİ & DENETİM GÜNLÜĞÜ TABLOSU -->
+            <div class="card">
+                <h2>6. Canlı Kayıtlar &amp; Denetim Günlüğü</h2>
+                <div class="btn-group" style="margin-top: 0;">
+                    <button class="secondary" onclick="loadTable('violations')">Kural İhlallerini Getir</button>
+                    <button class="secondary" onclick="loadTable('efforts')">Proje Eforlarını Getir</button>
+                    <button class="secondary" onclick="loadTable('employees')">Yetkimdeki Çalışanları Getir</button>
+                    <button class="secondary" onclick="loadTable('audit')">Denetim Günlüğü</button>
+                </div>
+                <div id="tableContainer" style="overflow-x: auto; margin-top: 12px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CANLI SIGNALR BİLDİRİM KONTEYNERİ -->
+    <div id="liveToastContainer"></div>
+
+    <!-- SAĞ ALT KÖŞE YÜZEN AI CHATBOT BUTONU -->
+    <button id="aiChatFab" class="chat-fab hidden" onclick="toggleChatWindow()" title="ERPulse AI Karar Destek Asistanı">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5A2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5a2.5 2.5 0 0 0-2.5-2.5Z" />
+        </svg>
+        <span id="aiChatBadge" class="chat-badge hidden">1</span>
+    </button>
+
+    <!-- SAĞ ALT KÖŞE AÇILIR AI SOHBET PENCERESİ -->
+    <div id="aiChatWindow" class="chat-window hidden">
+        <div class="chat-header">
+            <div>
+                <div class="chat-header-title">ERPulse AI Karar Destek Asistanı</div>
+                <div class="chat-header-sub" id="chatScopeSub">Yetki Kapsamı: Aktif</div>
+            </div>
+            <button class="chat-close" onclick="toggleChatWindow()" title="Kapat">&times;</button>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+            <div class="msg-bubble msg-ai">
+                Merhaba! Ben <strong>ERPulse AI</strong>. Yetki kapsamınızdaki mesai, mola ihlalleri ve otomatik proje eforlarını analiz edebilirim.
+            </div>
+        </div>
+        <div class="chat-quick-chips">
+            <button class="chat-chip" onclick="sendQuickChat('Bugün geç kalan veya kural ihlali yapan var mı?')">Kural İhlalleri</button>
+            <button class="chat-chip" onclick="sendQuickChat('Proje eforları ve harcanan saatler nedir?')">Proje Eforları</button>
+            <button class="chat-chip" onclick="sendQuickChat('Mesai ve fazla mesai durumu nasıl?')">Mesai Durumu</button>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="aiQuestion" placeholder="AI asistanına bir soru sorun..." onkeydown="if(event.key==='Enter') askAi()" />
+            <button onclick="askAi()">Gönder</button>
+        </div>
+    </div>
+
+
+    <script>
+                let jwtToken = "";
+                /** @type {number | null} */
+                let breakTimerInterval = null;
+                let breakSecondsElapsed = 0;
+                let currentAllowedBreakMinutes = 15;
+                let breakAlertShown = false;
+                let isOnBreak = false;
+                let unreadAlerts = 0;
+
+                /** @type {number | null} */
+                let taskTimerInterval = null;
+                let activeTaskId = 1;
+                let activeTaskName = "Görev #1 — Gereksinim Analizi ve Süreç Tasarımı";
+                let taskSecondsElapsed = 0;
+                let isTaskRunning = false;
+
+                /** @type {any} */
+                let effortChartInstance = null;
+                /** @type {any} */
+                let violationChartInstance = null;
+
+                const roleNames = {
+                    EMP: "Çalışan",
+                    TL: "Takım Lideri",
+                    UM: "Birim Yöneticisi",
+                    DM: "Departman Yöneticisi",
+                    GM: "Genel Müdür",
+                    PM: "Proje Yöneticisi",
+                    ADM: "Admin"
+                };
+
+                function getEl(id) {
+                    return /** @type {any} */ (document.getElementById(id));
+                }
+
+                // Güvenli JSON parse + 401/403 yönetimi yapan ortak istek yardımcısı
+                async function apiFetch(url, options = {}) {
+                    if (!jwtToken && !url.includes("/api/auth/login")) {
+                        renderMessage("loginStatus", "Oturum Gerekli", "Lütfen önce e-posta ve şifrenizle giriş yapın.", true);
+                        return { ok: false, status: 401, data: null, rawText: "" };
+                    }
+
+                    const headers = {
+                        ...(options.headers || {})
+                    };
+                    if (jwtToken) {
+                        headers["Authorization"] = `Bearer ${jwtToken}`;
+                    }
+
+                    const res = await fetch(url, { ...options, headers });
+                    const rawText = await res.text();
+
+                    let data = null;
+                    try {
+                        data = rawText ? JSON.parse(rawText) : null;
+                    } catch {
+                        data = null;
+                    }
+
+                    if (res.status === 401) {
+                        jwtToken = "";
+                        // Oturum düştüyse giriş ekranını geri getir
+                        sessionStorage.clear();
+                        getEl("loginCard").classList.remove("hidden");
+                        getEl("dashboardContent").classList.add("hidden");
+                        getEl("aiChatFab").classList.add("hidden");
+                        getEl("aiChatWindow").classList.add("hidden");
+                        getEl("userBadge").textContent = "Oturum Açılmadı";
+                        const msg = (data && (data.error || data.Error || data.message)) || rawText || "Lütfen tekrar giriş yapın.";
+                        renderMessage("loginStatus", "Oturum Açılamadı / Süresi Doldu (401)", msg, true);
+                    } else if (res.status === 403) {
+                        const msg = (data && (data.error || data.Error || data.message)) || rawText || "Bu işlem için yetkiniz bulunmuyor.";
+                        renderMessage("loginStatus", "Yetki Hatası (403)", msg, true);
+                    }
+
+                    return { ok: res.ok, status: res.status, data, rawText };
+                }
+
+                function showLiveToast(title, bodyText, isDanger) {
+                    const container = getEl("liveToastContainer");
+                    const toast = document.createElement("div");
+                    toast.className = isDanger ? "live-toast danger" : "live-toast";
+                    toast.innerHTML = `<div style="font-weight:700; margin-bottom:3px;">${title}</div><div>${bodyText}</div>`;
+                    container.appendChild(toast);
+                    setTimeout(() => toast.remove(), 7000);
+                }
+
+                async function startSignalRConnection() {
+                    const signalR = /** @type {any} */ (window).signalR;
+                    if (!signalR) return;
+
+                    const connection = new signalR.HubConnectionBuilder()
+                        .withUrl("/hubs/notifications")
+                        .withAutomaticReconnect()
+                        .build();
+
+                    connection.on("ReceiveViolationAlert", (/** @type {any} */ payload) => {
+                        const msg = payload.message || "Yeni bir kural ihlali tespit edildi.";
+                        showLiveToast("Canlı RabbitMQ + SignalR Bildirimi", msg, true);
+                        appendChatMessage(`<strong>Canlı Sistem Bildirimi:</strong> ${msg}`, "ai", true);
+                        loadTable("violations");
+                        refreshCharts();
+                    });
+
+                    try {
+                        await connection.start();
+                        showLiveToast("SignalR Bağlandı", "Gerçek zamanlı bildirim ve RabbitMQ dinleyicisi aktif.", false);
+                    } catch {
+                        // Bağlantı yeniden denenecek
+                    }
+                }
+
+                function formatHms(totalSeconds) {
+                    const hrs = Math.floor(totalSeconds / 3600);
+                    const mins = Math.floor((totalSeconds % 3600) / 60);
+                    const secs = totalSeconds % 60;
+                    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+                }
+
+                function isWithinWorkingHours() {
+                    const now = new Date();
+                    const totalMins = now.getHours() * 60 + now.getMinutes();
+                    return totalMins >= 9 * 60 && totalMins < 17 * 60;
+                }
+
+                function ensureTaskTimerLoop() {
+                    if (taskTimerInterval !== null) return;
+                    taskTimerInterval = window.setInterval(() => {
+                        if (!isTaskRunning) return;
+                        const box = getEl("taskTimerBox");
+                        if (isOnBreak) {
+                            box.className = "timer-card paused";
+                            getEl("taskTimerTitle").textContent = `Duraklatıldı (Molada) — ${activeTaskName}`;
+                            getEl("taskTimerSub").textContent = "Mola bitirildiğinde görev süresi otomatik devam edecektir.";
+                            return;
+                        }
+                        if (!isWithinWorkingHours()) {
+                            box.className = "timer-card paused";
+                            getEl("taskTimerTitle").textContent = `Mesai Dışı (09:00–17:00) — ${activeTaskName}`;
+                            getEl("taskTimerSub").textContent = "Sistem yalnızca 09:00–17:00 mesai saatleri içinde süre tutar.";
+                            return;
+                        }
+                        box.className = "timer-card";
+                        getEl("taskTimerTitle").textContent = `Aktif Çalışma — ${activeTaskName}`;
+                        getEl("taskTimerSub").textContent = "Başka bir göreve geçtiğinizde veya tamamladığınızda süre otomatik kaydedilir.";
+                        taskSecondsElapsed++;
+                        getEl("taskClock").textContent = formatHms(taskSecondsElapsed);
+                    }, 1000);
+                }
+
+                function startSelectedTask() {
+                    const sel = getEl("taskIdInput");
+                    activeTaskId = parseInt(sel.value, 10);
+                    activeTaskName = sel.options[sel.selectedIndex].text;
+                    taskSecondsElapsed = 0;
+                    isTaskRunning = true;
+                    getEl("taskClock").textContent = "00:00:00";
+                    ensureTaskTimerLoop();
+                    renderMessage("effortOut", "Görev Zamanlayıcısı Başlatıldı", `<span>Aktif Görev: <strong>${activeTaskName}</strong></span>`, false);
+                }
+
+                async function persistTaskEffort(taskId, taskName, elapsedSecs, note) {
+                    if (elapsedSecs <= 0) return false;
+                    const hours = Math.max(0.01, parseFloat((elapsedSecs / 3600).toFixed(2)));
+                    try {
+                        const { ok, status, data, rawText } = await apiFetch("/api/operations/efforts", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                projectTaskId: taskId,
+                                hoursSpent: hours,
+                                note: `${note} (Otomatik süre: ${formatHms(elapsedSecs)})`
+                            })
+                        });
+                        if (!ok) {
+                            const errMsg = (data && (data.error || data.Error || data.message)) || rawText || "Kayıt hatası.";
+                            const errTitle = status === 403 ? "Yetki Hatası (403)" : "Efor Kaydedilemedi";
+                            renderMessage("effortOut", errTitle, errMsg, true);
+                            return false;
+                        }
+                        renderMessage("effortOut", "Görev Eforu Otomatik Kaydedildi", `<span>Görev: <strong>${taskName}</strong></span><span>Süre: <strong>${formatHms(elapsedSecs)} (${hours} saat)</strong></span>`, false);
+                        loadTable("efforts");
+                        refreshCharts();
+                        return true;
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : String(err);
+                        renderMessage("effortOut", "Sistem Hatası", msg, true);
+                        return false;
+                    }
+                }
+
+                async function onTaskSelectionChanged() {
+                    const sel = getEl("taskIdInput");
+                    const nextTaskId = parseInt(sel.value, 10);
+                    const nextTaskName = sel.options[sel.selectedIndex].text;
+                    const note = getEl("noteInput").value;
+                    if (isTaskRunning && taskSecondsElapsed > 0 && nextTaskId !== activeTaskId) {
+                        await persistTaskEffort(activeTaskId, activeTaskName, taskSecondsElapsed, note);
+                    }
+                    activeTaskId = nextTaskId;
+                    activeTaskName = nextTaskName;
+                    taskSecondsElapsed = 0;
+                    isTaskRunning = true;
+                    getEl("taskClock").textContent = "00:00:00";
+                    ensureTaskTimerLoop();
+                }
+
+                async function completeAndSaveCurrentTask() {
+                    if (!isTaskRunning || taskSecondsElapsed <= 0) {
+                        renderMessage("effortOut", "Kaydedilecek Süre Yok", "Önce görevi başlatıp mesai saatleri içinde çalışma süresinin oluşmasını bekleyiniz.", true);
+                        return;
+                    }
+                    const note = getEl("noteInput").value;
+                    const savedSecs = taskSecondsElapsed;
+                    isTaskRunning = false;
+                    taskSecondsElapsed = 0;
+                    getEl("taskClock").textContent = "00:00:00";
+                    getEl("taskTimerTitle").textContent = "Görev Tamamlandı";
+                    await persistTaskEffort(activeTaskId, activeTaskName, savedSecs, note);
+                }
+
+                async function refreshCharts() {
+                    const ChartLib = /** @type {any} */ (window).Chart;
+                    if (!ChartLib || !jwtToken) return;
+
+                    try {
+                        const [effRes, vioRes] = await Promise.all([
+                            apiFetch("/api/operations/efforts"),
+                            apiFetch("/api/operations/violations")
+                        ]);
+                        const efforts = effRes.ok && Array.isArray(effRes.data) ? effRes.data : [];
+                        const violations = vioRes.ok && Array.isArray(vioRes.data) ? vioRes.data : [];
+
+                        /** @type {Record<string, number>} */
+                        const effortMap = {};
+                        for (const e of efforts) {
+                            const key = e.taskTitle || e.projectTask || `Görev #${e.projectTaskId || e.id}`;
+                            effortMap[key] = (effortMap[key] || 0) + Number(e.hoursSpent || 0);
+                        }
+                        const effLabels = Object.keys(effortMap).length ? Object.keys(effortMap) : ["Kayıt Yok"];
+                        const effValues = Object.keys(effortMap).length ? Object.values(effortMap) : [0];
+
+                        if (effortChartInstance) effortChartInstance.destroy();
+                        effortChartInstance = new ChartLib(getEl("effortChart"), {
+                            type: "bar",
+                            data: {
+                                labels: effLabels,
+                                datasets: [{
+                                    label: "Toplam Efor (Saat)",
+                                    data: effValues,
+                                    backgroundColor: ["#0f766e", "#15803d", "#059669", "#10b981"],
+                                    borderRadius: 6
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false }
+                        });
+
+                        /** @type {Record<string, number>} */
+                        const vioMap = {};
+                        for (const v of violations) {
+                            const key = v.violationType || v.type || "İhlal";
+                            vioMap[key] = (vioMap[key] || 0) + 1;
+                        }
+                        const vioLabels = Object.keys(vioMap).length ? Object.keys(vioMap) : ["İhlal Yok"];
+                        const vioValues = Object.keys(vioMap).length ? Object.values(vioMap) : [1];
+
+                        if (violationChartInstance) violationChartInstance.destroy();
+                        violationChartInstance = new ChartLib(getEl("violationChart"), {
+                            type: "doughnut",
+                            data: {
+                                labels: vioLabels,
+                                datasets: [{
+                                    data: vioValues,
+                                    backgroundColor: ["#d97706", "#b91c1c", "#0f766e", "#34d399"]
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false }
+                        });
+                    } catch {
+                        // Grafik verisi yüklenemezse sessiz geç
+                    }
+                }
+
+                function toggleChatWindow() {
+                    const win = getEl("aiChatWindow");
+                    const isOpening = win.classList.contains("hidden");
+                    win.classList.toggle("hidden");
+                    if (isOpening) {
+                        unreadAlerts = 0;
+                        getEl("aiChatBadge").classList.add("hidden");
+                        const msgBox = getEl("chatMessages");
+                        msgBox.scrollTop = msgBox.scrollHeight;
+                    }
+                }
+
+                function appendChatMessage(htmlContent, sender, isAlert) {
+                    const msgBox = getEl("chatMessages");
+                    const div = document.createElement("div");
+                    div.className = sender === "user" ? "msg-bubble msg-user" : (isAlert ? "msg-bubble msg-ai alert" : "msg-bubble msg-ai");
+                    div.innerHTML = htmlContent;
+                    msgBox.appendChild(div);
+                    msgBox.scrollTop = msgBox.scrollHeight;
+                    if (sender === "ai" && getEl("aiChatWindow").classList.contains("hidden")) {
+                        unreadAlerts++;
+                        const badge = getEl("aiChatBadge");
+                        badge.textContent = String(unreadAlerts);
+                        badge.classList.remove("hidden");
+                    }
+                }
+
+                function buildMiniTableHtml(rows) {
+                    if (!Array.isArray(rows) || rows.length === 0) return "";
+                    const headers = Object.keys(rows[0]);
+                    let html = "<div class='msg-mini-table'><table><thead><tr>" + headers.map(h => `<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+                    for (const row of rows) {
+                        html += "<tr>" + headers.map(h => `<td>${row[h] ?? "-"}</td>`).join("") + "</tr>";
+                    }
+                    html += "</tbody></table></div>";
+                    return html;
+                }
+
+                function renderMessage(targetId, title, detailsHtml, isError) {
+                    const el = getEl(targetId);
+                    el.className = isError ? "info-panel error" : "info-panel";
+                    el.innerHTML = `<span class="title">${title}</span>` + (detailsHtml ? `<div class="info-details">${detailsHtml}</div>` : "");
+                }
+
+                function renderHtmlTable(containerId, rows) {
+                    const container = getEl(containerId);
+                    if (!Array.isArray(rows) || rows.length === 0) {
+                        container.innerHTML = "";
+                        return;
+                    }
+                    const headers = Object.keys(rows[0]);
+                    let html = "<table><thead><tr>" + headers.map(h => `<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+                    for (const row of rows) {
+                        html += "<tr>" + headers.map(h => `<td>${row[h] ?? "-"}</td>`).join("") + "</tr>";
+                    }
+                    html += "</tbody></table>";
+                    container.innerHTML = html;
+                }
+
+                function startBreakStopwatch(allowedMinutes) {
+                    stopBreakStopwatch();
+                    isOnBreak = true;
+                    currentAllowedBreakMinutes = allowedMinutes || 15;
+                    breakSecondsElapsed = 0;
+                    breakAlertShown = false;
+                    const timerBox = getEl("breakTimerBox");
+                    timerBox.className = "timer-card";
+                    timerBox.classList.remove("hidden");
+                    getEl("timerStatusText").textContent = "Mola Kronometresi Çalışıyor";
+                    getEl("timerSubText").textContent = `Tanımlı süreniz: ${currentAllowedBreakMinutes} dakika`;
+                    getEl("breakClock").textContent = "00:00";
+
+                    breakTimerInterval = window.setInterval(() => {
+                        breakSecondsElapsed++;
+                        const mins = Math.floor(breakSecondsElapsed / 60);
+                        const secs = breakSecondsElapsed % 60;
+                        getEl("breakClock").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+                        if (breakSecondsElapsed >= currentAllowedBreakMinutes * 60 && !breakAlertShown) {
+                            breakAlertShown = true;
+                            timerBox.classList.add("overtime");
+                            getEl("timerStatusText").textContent = "Mola Süreniz Doldu!";
+                            getEl("timerSubText").textContent = "Lütfen mola bitir butonuna basarak mesaiye dönünüz.";
+                            const warnText = `<strong>ERPulse AI Canlı Uyarı:</strong> Tanımlı <strong>${currentAllowedBreakMinutes} dakikalık</strong> mola süreniz doldu!`;
+                            const alertBox = getEl("aiBreakAlertBox");
+                            alertBox.className = "ai-alert-box critical";
+                            alertBox.classList.remove("hidden");
+                            alertBox.innerHTML = warnText;
+                            appendChatMessage(warnText, "ai", true);
+                        }
+                    }, 1000);
+                }
+
+                function stopBreakStopwatch() {
+                    isOnBreak = false;
+                    if (breakTimerInterval !== null) {
+                        clearInterval(breakTimerInterval);
+                        breakTimerInterval = null;
+                    }
+                    getEl("breakTimerBox").classList.add("hidden");
+                }
+
+                // Giriş sonrası: şifre ekranını gizle, kullanıcı bilgileri ve paneli göster
+                function enterDashboard(user) {
+                    getEl("loginCard").classList.add("hidden");
+                    getEl("passwordInput").value = "";
+                    const roleText = roleNames[user.role] || user.role;
+                    getEl("profFullName").textContent = user.fullName;
+                    getEl("profEmail").textContent = user.email;
+                    getEl("profRole").textContent = roleText;
+                    getEl("profScope").textContent = user.scope;
+                    getEl("userBadge").textContent = `${user.fullName} | ${roleText}`;
+                    getEl("chatScopeSub").textContent = `Yetki Kapsamı: ${user.scope}`;
+                    getEl("dashboardContent").classList.remove("hidden");
+                    getEl("aiChatFab").classList.remove("hidden");
+                    loadTable("violations");
+                    refreshCharts();
+                    startSignalRConnection();
+                }
+
+                function logout() {
+                    sessionStorage.clear();
+                    location.reload();
+                }
+
+                // Sayfa yenilenince oturum açık kalsın (sekme kapanınca biter)
+                (function restoreSession() {
+                    const token = sessionStorage.getItem("erpulseToken");
+                    const userJson = sessionStorage.getItem("erpulseUser");
+                    if (!token || !userJson) return;
+                    try {
+                        jwtToken = token;
+                        enterDashboard(JSON.parse(userJson));
+                    } catch {
+                        sessionStorage.clear();
+                        jwtToken = "";
+                    }
+                })();
+
+                async function login() {
+                    const email = getEl("emailInput").value.trim();
+                    const password = getEl("passwordInput").value;
+                    if (!email || !password) {
+                        renderMessage("loginStatus", "Eksik Bilgi", "Lütfen e-posta adresinizi ve şifrenizi giriniz.", true);
+                        return;
+                    }
+                    try {
+                        const { ok, data, rawText } = await apiFetch("/api/auth/login", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ email, password })
+                        });
+                        if (!ok || !data || !data.token) {
+                            const errMsg = (data && (data.error || data.Error || data.message)) || rawText || "E-posta veya şifre hatalı.";
+                            renderMessage("loginStatus", "Oturum Açılamadı", errMsg, true);
+                            return;
+                        }
+                        jwtToken = data.token;
+                        const user = {
+                            email: email,
+                            fullName: data.employee || email,
+                            role: data.role || "-",
+                            scope: data.dataScope || "-"
+                        };
+                        sessionStorage.setItem("erpulseToken", jwtToken);
+                        sessionStorage.setItem("erpulseUser", JSON.stringify(user));
+                        enterDashboard(user);
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : String(err);
+                        renderMessage("loginStatus", "Bağlantı Hatası", msg, true);
+                    }
+                }
+
+                async function handleAttendance(url, body) {
+                    renderMessage("attendanceOut", "İşlem gerçekleştiriliyor...", "", false);
+                    try {
+                        /** @type {RequestInit} */
+                        const options = {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" }
+                        };
+                        if (body) options.body = JSON.stringify(body);
+                        const { ok, status, data, rawText } = await apiFetch(url, options);
+                        if (!ok) {
+                            const errMsg = (data && (data.error || data.Error || data.message)) || rawText || "Bir hata oluştu.";
+                            const errTitle = status === 403 ? "Yetki Hatası (403)" : "İşlem Yapılamadı";
+                            renderMessage("attendanceOut", errTitle, errMsg, true);
+                            return;
+                        }
+                        if (data.allowedBreakMinutes !== undefined) {
+                            currentAllowedBreakMinutes = data.allowedBreakMinutes;
+                            getEl("allowedBreakLabel").textContent = data.penaltyApplied
+                                ? `${data.allowedBreakMinutes} dakika (Ardışık 2 aşım nedeniyle -5 dk kesinti uygulandı)`
+                                : `${data.allowedBreakMinutes} dakika`;
+                        }
+                        if (url.includes("/check-in")) startSelectedTask();
+                        else if (url.includes("/break/start")) startBreakStopwatch(data.allowedBreakMinutes || 15);
+                        else if (url.includes("/break/end")) stopBreakStopwatch();
+                        else if (url.includes("/check-out")) {
+                            stopBreakStopwatch();
+                            if (isTaskRunning && taskSecondsElapsed > 0) await completeAndSaveCurrentTask();
+                        }
+
+                        const alertBox = getEl("aiBreakAlertBox");
+                        if (data.aiAlert) {
+                            alertBox.className = "ai-alert-box critical";
+                            alertBox.classList.remove("hidden");
+                            alertBox.innerHTML = `<strong>${data.aiAlert}</strong>`;
+                            appendChatMessage(`<strong>${data.aiAlert}</strong>`, "ai", true);
+                        } else if (data.aiNotice) {
+                            alertBox.className = data.penaltyApplied ? "ai-alert-box critical" : "ai-alert-box";
+                            alertBox.classList.remove("hidden");
+                            alertBox.innerHTML = `<strong>${data.aiNotice}</strong>`;
+                            if (data.penaltyApplied) appendChatMessage(`<strong>${data.aiNotice}</strong>`, "ai", true);
+                        }
+
+                        const title = data.message || "İşlem başarıyla tamamlandı.";
+                        /** @type {string[]} */
+                        const details = [];
+                        if (data.shiftSchedule) details.push(`<span>Mesai Saati: <strong>${data.shiftSchedule}</strong></span>`);
+                        if (data.checkIn) details.push(`<span>Giriş Saati: <strong>${data.checkIn}</strong></span>`);
+                        if (data.checkOut) details.push(`<span>Çıkış Saati: <strong>${data.checkOut}</strong></span>`);
+                        if (data.startTime) details.push(`<span>Başlangıç: <strong>${data.startTime}</strong></span>`);
+                        if (data.endTime) details.push(`<span>Bitiş: <strong>${data.endTime}</strong></span>`);
+                        if (data.durationMinutes !== undefined) details.push(`<span>Mola Süresi: <strong>${data.durationMinutes} dk</strong></span>`);
+                        if (data.totalBreakMinutes !== undefined) details.push(`<span>Toplam Mola: <strong>${data.totalBreakMinutes} dk</strong></span>`);
+                        if (data.netWorkMinutes !== undefined) details.push(`<span>Net Çalışma: <strong>${data.netWorkMinutes} dk</strong></span>`);
+                        if (data.overtimeMinutes !== undefined) details.push(`<span>Fazla Mesai: <strong>${data.overtimeMinutes} dk</strong></span>`);
+                        if (data.warning) details.push(`<span style="color:#b91c1c;">Uyarı: <strong>${data.warning}</strong></span>`);
+
+                        renderMessage("attendanceOut", title, details.join(""), false);
+                        loadTable("violations");
+                        refreshCharts();
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : String(err);
+                        renderMessage("attendanceOut", "Sistem Hatası", msg, true);
+                    }
+                }
+
+                function sendQuickChat(q) {
+                    getEl("aiQuestion").value = q;
+                    askAi();
+                }
+
+                async function askAi() {
+                    const input = getEl("aiQuestion");
+                    const question = input.value.trim();
+                    if (!question) return;
+                    appendChatMessage(question, "user", false);
+                    input.value = "";
+                    try {
+                        const { ok, data, rawText } = await apiFetch("/api/ai/ask", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ question })
+                        });
+                        if (!ok || !data) {
+                            const errMsg = (data && (data.error || data.Error || data.message)) || rawText || "AI yanıtı alınamadı.";
+                            appendChatMessage(errMsg, "ai", true);
+                            return;
+                        }
+                        const toolBadge = data.executedTool ? `<div><span class="msg-tool-tag">${data.executedTool} · ${data.appliedDataScope || ""}</span></div>` : "";
+                        const tableHtml = buildMiniTableHtml(data.rawData);
+                        appendChatMessage(`${toolBadge}<div>${data.answer}</div>${tableHtml}`, "ai", false);
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : String(err);
+                        appendChatMessage("Analiz sırasında hata oluştu: " + msg, "ai", true);
+                    }
+                }
+
+                async function loadTable(type) {
+                    /** @type {Record<string, string>} */
+                    const endpoints = {
+                        violations: "/api/operations/violations",
+                        efforts: "/api/operations/efforts",
+                        employees: "/api/employees",
+                        audit: "/api/operations/audit-logs"
+                    };
+                    const container = getEl("tableContainer");
+                    container.innerHTML = "<p style='color:#526d64; font-size:13px;'>Kayıtlar yükleniyor...</p>";
+                    try {
+                        const { ok, data, rawText } = await apiFetch(endpoints[type]);
+                        if (!ok) {
+                            const errMsg = (data && (data.error || data.Error || data.message)) || rawText || "Veri yüklenemedi.";
+                            container.innerHTML = `<p style='color:#b91c1c; font-size:13px;'>${errMsg}</p>`;
+                            return;
+                        }
+                        if (!Array.isArray(data) || data.length === 0) {
+                            container.innerHTML = "<p style='color:#526d64; font-size:13px;'>Bu kapsamda görüntülenecek kayıt bulunamadı.</p>";
+                            return;
+                        }
+                        renderHtmlTable("tableContainer", data);
+                    } catch (err) {
+                        const msg = err instanceof Error ? err.message : String(err);
+                        container.innerHTML = `<p style='color:#b91c1c; font-size:13px;'>Veri yüklenemedi: ${msg}</p>`;
+                    }
+                }
+    </script>
+</body>
+</html>
